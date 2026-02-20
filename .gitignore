@@ -1,0 +1,15 @@
+# Environment variables
+.env
+.env.*
+
+# Go binaries
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go build artifacts
+*.test
+*.out
