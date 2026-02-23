@@ -28,8 +28,8 @@ var llmClient *llm.Client
 func handleChat(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		json.NewEncoder(w).Encode(ErrorResponse{Error: "Method not allowed"})
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(ErrorResponse{Error: "Not found"})
 		return
 	}
 
@@ -67,6 +67,9 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
+
+	fmt.Println("Starting server on port", port)
+	fmt.Println("Using inference URL", baseURL)
 
 	// Create LLM client
 	var err error
