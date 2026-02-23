@@ -28,7 +28,7 @@ var DefaultChatMessages = []ChatMessage{
 }
 
 // DefaultModel is the model to use for chat requests
-const DefaultModel = "claude-sonnet-4-5"
+const DefaultModel = "nova-lite"
 
 type ChatResponse struct {
 	Choices []struct {
