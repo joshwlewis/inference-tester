@@ -26,41 +26,16 @@ type ErrorResponse struct {
 var llmClient *llm.Client
 
 func handleChat(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
+	if r.Method != http.MethodGet {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		json.NewEncoder(w).Encode(ErrorResponse{Error: "Method not allowed"})
 		return
 	}
 
-	var req ChatRequestAPI
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(ErrorResponse{Error: "Invalid request body"})
-		return
-	}
+	messages := llm.DefaultChatMessages
 
-	if req.Message == "" {
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(ErrorResponse{Error: "Message cannot be empty"})
-		return
-	}
-
-	model := req.Model
-	if model == "" {
-		model = "claude-sonnet-4-5"
-	}
-
-	messages := []llm.ChatMessage{
-		{
-			Role:    "user",
-			Content: req.Message,
-		},
-	}
-
-	resp, err := llmClient.SendChatRequest(messages, model)
+	resp, err := llmClient.SendChatRequest(messages, llm.DefaultModel)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

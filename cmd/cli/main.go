@@ -30,15 +30,10 @@ func main() {
 	}
 
 	// Create the chat request
-	messages := []llm.ChatMessage{
-		{
-			Role:    "user",
-			Content: "hello, how are you",
-		},
-	}
+	messages := llm.DefaultChatMessages
 
 	// Send request
-	resp, err := client.SendChatRequest(messages, "claude-sonnet-4-5")
+	resp, err := client.SendChatRequest(messages, llm.DefaultModel)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		os.Exit(1)

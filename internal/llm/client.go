@@ -19,6 +19,17 @@ type ChatRequest struct {
 	Messages []ChatMessage `json:"messages"`
 }
 
+// DefaultChatMessages contains the standard message set to send
+var DefaultChatMessages = []ChatMessage{
+	{
+		Role:    "user",
+		Content: "hello, how are you",
+	},
+}
+
+// DefaultModel is the model to use for chat requests
+const DefaultModel = "claude-sonnet-4-5"
+
 type ChatResponse struct {
 	Choices []struct {
 		Message ChatMessage `json:"message"`
@@ -41,6 +52,16 @@ func NewClient(baseURL, apiKey string) (*Client, error) {
 		BaseURL: baseURL,
 		APIKey:  apiKey,
 	}, nil
+}
+
+// CreateUserMessage creates a chat message array with a single user message
+func CreateUserMessage(content string) []ChatMessage {
+	return []ChatMessage{
+		{
+			Role:    "user",
+			Content: content,
+		},
+	}
 }
 
 func (c *Client) SendChatRequest(messages []ChatMessage, model string) (*ChatResponse, error) {
