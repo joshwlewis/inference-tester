@@ -1,1 +1,1 @@
-web: inf-tester
+web: server
