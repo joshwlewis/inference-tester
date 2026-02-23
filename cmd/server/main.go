@@ -3,7 +3,6 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
 	"os"
 
@@ -57,31 +56,32 @@ func main() {
 	port := os.Getenv("PORT")
 
 	if baseURL == "" {
-		log.Fatal("Error: INFERENCE_URL environment variable not set")
+		fmt.Println("Error: INFERENCE_URL environment variable not set")
+		os.Exit(1)
 	}
 
 	if apiKey == "" {
-		log.Fatal("Error: INFERENCE_KEY environment variable not set")
+		fmt.Println("Error: INFERENCE_KEY environment variable not set")
+		os.Exit(1)
 	}
 
 	if port == "" {
 		port = "8080"
 	}
 
-	fmt.Println("Starting server on port", port)
-	fmt.Println("Using inference URL", baseURL)
-
 	// Create LLM client
 	var err error
 	llmClient, err = llm.NewClient(baseURL, apiKey)
 	if err != nil {
-		log.Fatalf("Error creating client: %v\n", err)
+		fmt.Printf("Error creating client: %v\n", err)
+		os.Exit(1)
 	}
 
 	http.HandleFunc("/chat", handleChat)
 
-	log.Printf("Server starting on port %s...\n", port)
+	fmt.Printf("Server starting on port %s...\n", port)
 	if err := http.ListenAndServe(":"+port, nil); err != nil {
-		log.Fatalf("Server failed to start: %v\n", err)
+		fmt.Printf("Server failed to start: %v\n", err)
+		os.Exit(1)
 	}
 }
